@@ -1,0 +1,27 @@
+services:
+  windows:
+    image: dockurr/windows
+    container_name: tiny10
+    environment:
+      VERSION: "tiny10"
+      RAM_SIZE: "6G"
+      CPU_CORES: "3"
+      DISK_SIZE: "48G"
+      USERNAME: "admin"
+      PASSWORD: "password123"
+      VGA: "qxl"
+      VRAM_SIZE: "2G"
+      ARGUMENTS: "-cpu host,hv_relaxed,hv_spinlocks=0x1fff,hv_vapic,hv_time -rtc base=localtime,clock=host"
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - 8006:8006
+    volumes:
+      - ./windows:/storage
+      - ./shared:/shared
+      - ./oem:/oem
+    restart: unless-stopped
+    stop_grace_period: 2m
