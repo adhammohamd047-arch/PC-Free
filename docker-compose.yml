@@ -7,9 +7,11 @@ services:
       RAM_SIZE: "6G"
       CPU_CORES: "3"
       DISK_SIZE: "48G"
+      DISK_IO: "threads"
+      DISK_CACHE: "unsafe"
       USERNAME: "admin"
       PASSWORD: "password123"
-      VGA: "qxl"
+      VGA: "virtio"
       VRAM_SIZE: "2G"
       ARGUMENTS: "-cpu host,hv_relaxed,hv_spinlocks=0x1fff,hv_vapic,hv_time -rtc base=localtime,clock=host"
     devices:
